@@ -1,0 +1,17 @@
+<h1>Tarea</h1>
+
+<input 
+  type="text"
+  [(ngModel)]="tarea"
+  placeholder="Escribe una tarea"
+>
+
+<button (click)="add()">Add</button>
+
+<h1>Lista</h1>
+
+<ul>
+  <li *ngFor="let item of lista">
+    {{ item }}
+  </li>
+</ul>
