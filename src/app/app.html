@@ -1,17 +1,24 @@
-<h1>Tarea</h1>
+<div class="container">
+  <div
+    class="card"
+    *ngFor="let pokemon of pokemons; let i = index"
+  >
 
-<input 
-  type="text"
-  [(ngModel)]="tarea"
-  placeholder="Escribe una tarea"
->
+    <!-- NOMBRE (SIEMPRE VISIBLE) -->
+    <h2 (click)="toggleCard(i)" class="pokemon-name">
+      {{ pokemon.name | titlecase }}
+    </h2>
 
-<button (click)="add()">Add</button>
+    <!-- CONTENIDO OCULTO -->
+    <div class="details" [class.show]="expandedIndex === i">
 
-<h1>Lista</h1>
+      <img [src]="pokemon.image" alt="{{ pokemon.name }}">
 
-<ul>
-  <li *ngFor="let item of lista">
-    {{ item }}
-  </li>
-</ul>
+      <p><strong>Tipo:</strong> {{ pokemon.types.join(', ') }}</p>
+
+      <p>{{ pokemon.description }}</p>
+
+    </div>
+
+  </div>
+</div>

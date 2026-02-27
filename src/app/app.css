@@ -1,0 +1,63 @@
+body {
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+}
+
+.pokemon-name {
+  cursor: pointer;
+  margin: 0;
+  transition: 0.3s ease;
+}
+
+.pokemon-name:hover {
+  color: #ff3d3d;
+  transform: scale(1.05);
+}
+
+/* CONTENIDO OCULTO */
+.details {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.4s ease;
+}
+
+/* CUANDO SE ABRE */
+.details.show {
+  margin-top: 15px;
+  max-height: 500px;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.details img {
+  width: 150px;
+  margin-bottom: 10px;
+  transition: 0.3s ease;
+}
+
+.details img:hover {
+  transform: scale(1.1) rotate(5deg);
+}

@@ -1,23 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { PokemonService } from './services/pokemon';
 
+console.log("ARCHIVO CARGADO");
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
 
-  tarea: string = '';
-  lista: string[] = [];
+  pokemons: any[] = [];
+  expandedIndex: number | null = null;
 
-  add() {
-    if (this.tarea.trim() === '') return;
+  constructor(private pokemonService: PokemonService) {}
 
-    this.lista.push(this.tarea);
-    this.tarea = '';
+  ngOnInit(): void {
+    this.pokemonService.getPokemons().subscribe({
+      next: (data) => {
+        this.pokemons = data;
+      }
+    });
+  }
+
+  toggleCard(index: number) {
+    this.expandedIndex = this.expandedIndex === index ? null : index;
   }
 }
